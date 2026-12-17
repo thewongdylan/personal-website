@@ -165,8 +165,8 @@ body::-webkit-scrollbar {
 }
 
 .content {
-  padding: 28px 32px;
-  min-height: 460px;
+  padding: 28px 32px 16px;
+  min-height: 360px;
   line-height: 1.75;
   font-size: 13px;
   background: #ffffff;
@@ -231,6 +231,10 @@ ul li {
 
 .entry {
   margin-bottom: 20px;
+}
+
+.entry:last-child {
+  margin-bottom: 0;
 }
 
 .entry-header {
@@ -340,14 +344,20 @@ ul li {
 }
 
 @media (max-width: 500px) {
-  .figure-text__figure {
+  .figure-text__figure,
+  .figure-text--figure-left .figure-text__figure,
+  .figure-text--figure-right .figure-text__figure {
     float: none;
-    max-width: min(100%, 240px);
+    width: 100%;
+    max-width: 100%;
     margin: 12px 0 16px;
+    box-sizing: border-box;
   }
 
-  .figure-text--figure-left .figure-text__figure {
-    margin: 12px 0 16px;
+  .figure-text__figure img {
+    width: 100%;
+    max-width: 100%;
+    max-height: none;
   }
 }
 
@@ -356,7 +366,7 @@ ul li {
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
-  min-height: 400px;
+  min-height: 300px;
 }
 
 .landing h1 {
@@ -434,11 +444,64 @@ hr {
 }
 
 @media (max-width: 500px) {
-  .content {
-    padding: 20px 18px;
+  body {
+    padding: 10px 0;
   }
+
+  .window {
+    width: 100%;
+  }
+
+  .content {
+    min-height: 0;
+    padding: 20px 18px 10px;
+  }
+
+  .landing {
+    min-height: 0;
+  }
+
+  .figure-text__figure img {
+    height: 220px;
+    width: auto;
+    max-width: 220px;
+    object-fit: contain;
+  }
+
+  #home .figure-text__figure {
+    width: fit-content;
+    max-width: 220px;
+    margin: 12px auto 16px;
+  }
+
+  #home .figure-text__figure img {
+    width: auto;
+    max-width: 220px;
+    height: 220px;
+  }
+
   .entry-header {
     flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  #experience .entry-sub,
+  #projects .entry-sub,
+  #education .entry-sub {
+    width: 100%;
+    text-align: center;
+  }
+
+  .entry-header > * {
+    max-width: 100%;
+  }
+
+  .figure-text,
+  .figure-text__content {
+    display: block;
+    width: 100%;
   }
 }
 
